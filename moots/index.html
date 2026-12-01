@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <title>Moots Making Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Moots Making Tools"><span class="brand-mark">✳</span><span><b>Moots Making Tools</b><small>PROFILE STUDIO</small></span></a>
+    <div class="top-actions"><label class="language-picker"><span data-i18n>언어</span><select id="languageSelect" aria-label="언어 선택"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option><option value="es">Español</option></select></label><button id="undoBtn" class="icon-btn" title="실행 취소 (Ctrl+Z)">↶</button><button id="redoBtn" class="icon-btn" title="다시 실행 (Ctrl+Y)">↷</button><span class="divider"></span><button id="saveBtn" class="button secondary">프로젝트 저장</button><button id="loadBtn" class="button secondary">불러오기</button><button id="exportBtn" class="button primary">PNG 내보내기 <span>↗</span></button><input id="projectFile" type="file" accept=".json,application/json" hidden></div>
+  </header>
+  <main class="workspace">
+    <aside class="left-panel panel">
+      <div class="panel-head"><div><span class="eyebrow">DESIGN TOOLS</span><h1>꾸미기 도구</h1></div><span class="step">01 / 03</span></div>
+      <nav class="tabs" aria-label="꾸미기 도구"><button class="tab active" data-tab="elements">요소</button><button class="tab" data-tab="images">이미지</button><button class="tab" data-tab="frames">프레임</button></nav>
+      <section class="tool-content" id="elementsPane">
+        <div class="section-title"><div><h2>빠른 시작</h2><p>원하는 요소를 눌러 캔버스에 추가하세요.</p></div></div>
+        <div class="quick-grid"><button class="quick-card" data-add="heading"><span class="quick-icon coral">T</span><b>제목</b><small>시선을 끄는 큰 글씨</small></button><button class="quick-card" data-add="text"><span class="quick-icon lavender">Aa</span><b>텍스트</b><small>소개와 한마디</small></button><button class="quick-card" data-add="chip"><span class="quick-icon mint">☷</span><b>프로필 항목</b><small>취향과 플레이 정보</small></button><button class="quick-card" data-add="box"><span class="quick-icon butter">▱</span><b>컬러 패널</b><small>영역을 나눠 정리</small></button><button class="quick-card" data-add="check"><span class="quick-icon mint">☑</span><b>체크박스</b><small>캔버스에서 체크/해제</small></button></div>
+        <div class="section-title spaced"><div><h2>프로필 항목</h2><p>소개 카드에 자주 쓰는 칩</p></div></div><div class="preset-list" id="chipPresets"></div>
+        <div class="section-title spaced"><div><h2>이모티콘</h2><p>문자 이모티콘을 스티커처럼 붙여요</p></div></div><div class="emoji-row" id="emojiPresets"></div>
+      </section>
+      <section class="tool-content hidden" id="imagesPane">
+        <div class="section-title spaced"><div><h2>내 이미지</h2><p>직접 제공한 이미지로 자유롭게 꾸며보세요.</p></div></div><label class="upload-card large" for="imageFile"><span class="upload-plus">＋</span><span><b>이미지 추가하기</b><small>PNG, JPG, WebP · 내 기기에서 선택</small></span></label><input id="imageFile" type="file" accept="image/*" multiple hidden>
+        <div class="section-title spaced"><div><h2>투명 PNG 스티커</h2><p>투명 PNG를 골라 캔버스에 바로 추가합니다.</p></div></div><label class="upload-card" for="stickerFile"><span class="upload-plus">＋</span><span><b>PNG 스티커 추가</b><small>투명 배경 PNG · 여러 파일 선택 가능</small></span></label><input id="stickerFile" type="file" accept="image/png,.png" multiple hidden>
+        <div class="section-title spaced"><div><h2>그리기</h2><p>캔버스 위에 손글씨나 체크 표시를 그립니다.</p></div></div><div class="draw-panel"><button id="penToggle" class="button secondary pen-toggle" type="button" aria-pressed="false"><span class="pen-symbol">✎</span><span id="penToggleLabel">펜 그리기</span></button><div class="draw-controls"><label><span>브러시</span><select id="brushMode" class="prop-select"><option value="pen">펜</option><option value="highlighter">형광펜</option></select></label><label><span id="brushColorLabel">펜 색상</span><input id="brushColor" type="color" value="#245c56"></label><label class="draw-size"><span>두께 <b id="brushSizeLabel">8</b></span><input id="brushSize" type="range" min="2" max="60" step="1" value="8"></label><label id="opacityControl" class="draw-size hidden"><span>투명도 <b id="opacityLabel">38%</b></span><input id="brushOpacity" type="range" min="10" max="70" step="1" value="38"></label></div><small class="draw-hint">펜을 켜고 캔버스에서 드래그하세요. 다시 누르면 선택/이동 모드로 돌아옵니다.</small></div>
+        <details class="genshin-section" id="genshinSection"><summary><span><b>원신</b><small>캐릭터 이미지를 펼쳐서 선택하세요</small></span><span class="genshin-chevron" aria-hidden="true">⌄</span></summary><div class="genshin-content"><p class="genshin-description">images/Genshin Impact 폴더의 캐릭터를 중앙 이미지 영역에 적용합니다.</p><div class="genshin-tools"><input id="genshinSearch" class="prop-input" type="search" placeholder="캐릭터 이름 검색" aria-label="원신 이미지 검색"><button id="pickGenshinFolder" class="small-action" type="button" hidden>폴더 선택</button></div><p id="genshinStatus" class="genshin-status" role="status">이미지 목록을 불러오는 중…</p><div id="genshinGrid" class="genshin-grid"></div></div></details>
+      </section>
+      <section class="tool-content hidden" id="framesPane"><div class="section-title"><div><h2>사진 프레임</h2><p>이미지를 프레임으로 자릅니다.</p></div></div><div class="frame-grid"><button data-frame="none" class="frame-choice active"><i class="frame-shape square"></i><span>기본</span></button><button data-frame="circle" class="frame-choice"><i class="frame-shape circle"></i><span>원형</span></button><button data-frame="arch" class="frame-choice"><i class="frame-shape arch"></i><span>아치</span></button><button data-frame="heart" class="frame-choice"><i class="frame-shape heart">♡</i><span>하트</span></button><button data-frame="diamond" class="frame-choice"><i class="frame-shape diamond"></i><span>다이아</span></button><button data-frame="squircle" class="frame-choice"><i class="frame-shape squircle"></i><span>둥근 사각</span></button></div><div class="note">프레임을 선택한 뒤 추가한 사진을 고르면 모양 안으로 마스킹됩니다.</div></section>
+      <div class="left-footer"><span class="status-dot"></span> 변경 사항은 이 브라우저에 자동 저장됩니다.</div>
+    </aside>
+    <section class="stage-wrap">
+      <div class="stage-top"><div><span class="eyebrow">CANVAS</span><b>작업 영역</b></div><div class="canvas-actions"><button id="gridBtn" class="icon-btn" title="격자 켜기/끄기">▦</button><button id="fitBtn" class="icon-btn" title="기본 크기(100%)로 보기">⌗</button><span class="divider"></span><button id="zoomOut" class="icon-btn zoom-step" title="축소" aria-label="축소">−</button><input id="zoomRange" class="zoom-range" type="range" min="50" max="200" step="10" value="100" aria-label="캔버스 확대 비율"><span id="zoomLabel" class="zoom-label">100%</span><button id="zoomIn" class="icon-btn zoom-step" title="확대" aria-label="확대">＋</button></div></div>
+      <div class="stage" id="stage"><div class="canvas" id="canvas" aria-label="프로필 디자인 캔버스" tabindex="0"><div class="canvas-bg-pattern" id="canvasPattern"></div><div class="canvas-items" id="canvasItems"></div></div></div>
+      <div class="stage-bottom"><span><kbd>G</kbd> 격자 <span class="bullet">·</span> <kbd>Del</kbd> 삭제 <span class="bullet">·</span> 드래그하여 이동</span><span class="stage-bottom-actions"><button id="downloadLogsBtn" type="button">진단 로그 저장</button><span id="canvasSizeLabel">1080 × 1350</span></span></div>
+    </section>
+    <aside class="right-panel panel"><div class="panel-head"><div><span class="eyebrow">PROPERTIES</span><h1>속성</h1></div><span class="step">02 / 03</span></div><div id="inspector" class="inspector"></div><div class="layers"><div class="section-title"><div><h2>레이어</h2><p>위에 있는 요소가 앞에 표시됩니다.</p></div><span class="layer-count" id="layerCount">0</span></div><div id="layerList" class="layer-list"></div></div><div class="right-footer"><span class="shortcut-icon">⌘</span> 작업은 자동 저장됩니다.</div></aside>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-support">
+        <b data-i18n>후원 :</b>
+        <!-- 개인 Ko-fi 후원 페이지가 있으면 아래 href를 해당 주소로 바꿔 주세요. -->
+        <a href='https://ko-fi.com/A0A67VZUZ' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi4.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+      </div>
+      <div class="footer-credit-lines">
+        <!-- 푸터 문구는 아래 두 줄의 텍스트를 index.html에서 직접 수정하세요. 앱 화면에서는 편집할 수 없습니다. -->        
+        <div class="footer-credit-line"><span>© 2016 – 2026 <a href='https://github.com/Lucy8480'>𝑳𝒖𝒏𝒂🌙</a></span></div>
+        <div class="footer-credit-line"><span>PROFILE STUDIO | 기타 텍스트</span></div>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="genshin-manifest.js"></script>
+  <script src="diagnostics.js"></script>
+  <script src="html-to-image.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
