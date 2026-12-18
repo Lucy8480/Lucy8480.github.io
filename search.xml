@@ -19,134 +19,36 @@
 ]]></content>
   </entry>
   <entry>
-    <title>【Genshin Impact】Aether Cooking For Lisa</title>
-    <url>/2025/09/18/ETC/Genshin-Cartoons/Aether-Cooking-For-Lisa/</url>
+    <title>『C Programming』Random Draw</title>
+    <url>/2025/08/24/DevDiary/C%20Programming/C-Programming-Random-Draw/</url>
     <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
+<p style="text-align:center">
+<img border="0" width="60%" height="70%" src="https://pihne22710.github.io/PostImages/DevDiary/etc/C_Programming/0.png"><br></p>
 
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/1-.jpg" alt="" >
-</div><br>
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Korean </summary>
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/1.webp" alt="" >
-</div>
- <Br>
-</details>
-<!-- 접은 글 끝 -->
+<p>🎼Songs I listened to whilst writing🎼</p>
+<ul>
+<li>Mermaid Melody Pichi Pichi Pitch OST</li>
+<li>Genshin Impact OST For Mondstadt</li>
+<li>Bullet Heaven 2 OST : Powerful and Bright</li>
+<li>Fallen Blood (OblivionAXiS Remix) | Epic Battle Fantasy 4</li>
+</ul>
 <br>
 
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Lisa #LisaMinci #Aether <br>
-#GenshinImpact <br>
-#リサ #空(原神) #原神 <Br> 
- <Br>
-</details>
-<!-- 접은 글 끝 -->
+<h2 id="C-Programming-Random-Draw"><a href="#C-Programming-Random-Draw" class="headerlink" title="[C Programming]Random Draw"></a>[C Programming]Random Draw</h2><p>Right, so this past Friday,<br>before the weekend proper,<br>I’d put up a poll on Twitter (X) to choose which</p>
+<p>Genshin Impact character to draw this time.</p>
+<p>But, as it often goes with these things,<br>I didn’t quite get a conclusive result.</p>
+<p>So, in the end, I ended up having to just knock up a<br>C program myself to make the final decision.</p>
+<h3 id="💻Code"><a href="#💻Code" class="headerlink" title="💻Code"></a>💻Code</h3><figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;time.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="type">char</span> names[<span class="number">4</span>][<span class="number">50</span>];  <span class="comment">// Store names (up to 49 characters each)</span></span><br><span class="line">    <span class="type">int</span> n = <span class="number">4</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// User input</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Please enter 4 names:\n&quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;Name %d:\n&quot;</span>, i + <span class="number">1</span>);</span><br><span class="line">        fgets(names[i], <span class="keyword">sizeof</span>(names[i]), <span class="built_in">stdin</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// Remove trailing newline from fgets</span></span><br><span class="line">        <span class="type">size_t</span> len = <span class="built_in">strlen</span>(names[i]);</span><br><span class="line">        <span class="keyword">if</span> (len &gt; <span class="number">0</span> &amp;&amp; names[i][len - <span class="number">1</span>] == <span class="string">&#x27;\n&#x27;</span>) &#123;</span><br><span class="line">            names[i][len - <span class="number">1</span>] = <span class="string">&#x27;\0&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Set random seed</span></span><br><span class="line">    srand((<span class="type">unsigned</span> <span class="type">int</span>)time(<span class="literal">NULL</span>));</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Select a random index</span></span><br><span class="line">    <span class="type">int</span> winner = rand() % n;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Output result</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n🎉 Result of the draw! The winner is: %s 🎉\n&quot;</span>, names[winner]);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🪔 Art : <a href="https://x.com/yuushibadesu">@yuushibadesu</a><br><br></p>
-<h3 id="📎-Link-Unknown"><a href="#📎-Link-Unknown" class="headerlink" title="📎 Link :  Unknown"></a>📎 Link :  Unknown</h3><div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Chilumi Comic 1</title>
-    <url>/2026/11/05/ETC/Genshin-Cartoons/Chilumi-Comic-1/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/Chilumi-Comic-1.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to  See Cartoon </summary>
-<br>
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/1.png" alt="" >
-</div><br>
+<h3 id="🪔Result"><a href="#🪔Result" class="headerlink" title="🪔Result"></a>🪔Result</h3><div style="text-alingn: right;">
+<p style="text-align:center">
+<img border="0" width="60%" height="70%" src="https://pihne22710.github.io/PostImages/DevDiary/etc/C_Programming/2.png">
+</div><br></p>
 
 <br>
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/2.jpg" alt="" >
-</div><br>
 
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/3.jpg" alt="" >
-</div><br>
-
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/4.jpg" alt="" >
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/5.png" alt="" >
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/6.png" alt="" >
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/7.png" alt="" >
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/8.png" alt="" >
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/9.png" alt="" >
-</div><br>
- <Br>
-</details>
-<!-- 접은 글 끝 -->
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Childe #Lumine <br>
-#GenshinImpact <br>
- <Br>
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🪔 Art : Unknown<br><br></p>
-<h3 id="📎-Link-Unknown"><a href="#📎-Link-Unknown" class="headerlink" title="📎 Link :  Unknown"></a>📎 Link :  Unknown</h3><div id="disqus_thread"></div>
+<div id="disqus_thread"></div>
 <script>
     /**
     *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
@@ -166,54 +68,66 @@
 </script>
 <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
       <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
+        <category>DevDiary</category>
+        <category>C Programming</category>
       </categories>
       <tags>
-        <tag>ETC</tag>
+        <tag>C Programming</tag>
       </tags>
   </entry>
   <entry>
-    <title>【Cartoons】Klee Birthday 2025</title>
-    <url>/2025/08/27/ETC/Genshin-Cartoons/Genshin-Cartoons-Klee-Birthday-2025/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>『ベクジュン·アルゴリズム』A/B</title>
+    <url>/2023/07/04/DevDiary/Baekjoon/Baekjoon_1008/</url>
+    <content><![CDATA[<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 
 <div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/Baekjoon.png" alt="미리보기 방지" width="450">
 </div>
-<br><br>
 
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/1.jpg" alt="" >
-</div><br><br>
+<style>
+.left-img {
+  float: left;
+  margin-right: 320; /* 텍스트와 간격 */
+}
+</style>
 
 
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/2.jpg" alt="" >
-</div><br><br>
+<h2 id="ベクジュン·アルゴリズム-A-B"><a href="#ベクジュン·アルゴリズム-A-B" class="headerlink" title="[ベクジュン·アルゴリズム]  A&#x2F;B"></a>[ベクジュン·アルゴリズム]  A&#x2F;B</h2><br>
 
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/3.jpg" alt="" >
-</div>
+<h2 id="1008"><a href="#1008" class="headerlink" title="1008"></a>1008</h2><br>
+
+<h3 id="指紋表示"><a href="#指紋表示" class="headerlink" title="指紋表示"></a>指紋表示</h3><p>📎Link : <br><br><a href="https://www.acmicpc.net/problem/1008">https://www.acmicpc.net/problem/1008</a></p>
+<p>使用言語:C#(.NET)</p>
+<p>アルゴリズム:実装、四則演算</p>
+<div class="left-img">
+<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/1008.jpg" alt="미리보기 방지" width="250%">
+</div> <br> <br><br><br><br><br><br><br><br><br><br>
+
 <br>
+
+
+<h3 id="解答『かいとう』"><a href="#解答『かいとう』" class="headerlink" title="解答『かいとう』"></a>解答『かいとう』</h3><br>
+
+<h3 id="コード"><a href="#コード" class="headerlink" title="コード"></a>コード</h3><figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">using</span> System;</span><br><span class="line"><span class="keyword">using</span> System.Collections.Generic;</span><br><span class="line"><span class="keyword">using</span> System.Linq;</span><br><span class="line"></span><br><span class="line"><span class="keyword">namespace</span> <span class="title">boj</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">class</span> <span class="title">Program</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">        &#123;</span><br><span class="line">            <span class="built_in">string</span>[] s = Console.ReadLine().Split();</span><br><span class="line"></span><br><span class="line">            Console.WriteLine(<span class="built_in">double</span>.Parse(s[<span class="number">0</span>]) / <span class="built_in">double</span>.Parse(s[<span class="number">1</span>]));</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<br>
+
+<h3 id="結果『けっか』"><a href="#結果『けっか』" class="headerlink" title="結果『けっか』"></a>結果『けっか』</h3><br>
+<div class="left-img">
+<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/1008_2.png" alt="미리보기 방지" width="580">
+</div>  
+<br><br><br>
+<br><br><br>
+<div class="left-img">
+<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/1008_3.png" alt="미리보기 방지" width="580">
+</div>  
+
+<p><br> <br> <br> <br> <br> <br> <br> <br> <br></p>
 <div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/4.jpg" alt="" >
+<p style="font-size: 30px; color: #2844e2ff;"> 終わり</p>
 </div>
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Alice #Klee #Dodoco #Kaeya #Jean<br>
-#GenshinImpact #KleeBirthday2025 <br>
-#クレー #アリス #ドドコ #ジン <Br> 
-#ガイア・アルベリヒ #原神 <Br>
-#クレー生誕祭2025 
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I’m late；▽； but happy birthday, Klee!!!🎉💣🎉🍀<br> Alice gives Klee a wonderful present every year！🎁✨<a href="https://twitter.com/hashtag/%E3%82%AF%E3%83%AC%E3%83%BC%E7%94%9F%E8%AA%95%E7%A5%AD2025?src=hash&amp;ref_src=twsrc%5Etfw">#クレー生誕祭2025</a> <a href="https://twitter.com/hashtag/Klee?src=hash&amp;ref_src=twsrc%5Etfw">#Klee</a> <a href="https://t.co/UUSfAmo2Ub">pic.twitter.com/UUSfAmo2Ub</a></p>&mdash; えんぴつ　原神 (@a_kaeyada) <a href="https://twitter.com/a_kaeyada/status/1949579775393354177?ref_src=twsrc%5Etfw">July 27, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-
 
 <div id="disqus_thread"></div>
 <script>
@@ -235,591 +149,11 @@
 </script>
 <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
       <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
+        <category>DevDiary</category>
+        <category>Baekjoon(JP)</category>
       </categories>
       <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Amber Pumpkin</title>
-    <url>/2025/10/24/ETC/Genshin-Cartoons/Genshin-Impact-Amber-Pumpkin/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/7.%E3%80%90Genshin%20Impact%E3%80%91Amber%20Pumpkin/1.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/7.%E3%80%90Genshin%20Impact%E3%80%91Amber%20Pumpkin/2.jpg" alt="" >
-</div><br><br>
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Amber #GenshinImpact <br>
-#アンバー #原神
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art : <a href="https://x.com/nowlasd">@nowlasd</a><br>🪔 Pixiv : <a href="https://www.pixiv.net/users/61289463/">https://www.pixiv.net/users/61289463/</a></p>
-<p>📎 Link : <a href="https://www.pixiv.net/artworks/93766571">1</a></p>
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Amber Yandere Part 2</title>
-    <url>/2025/10/23/ETC/Genshin-Cartoons/Genshin-Impact-Amber-Yandere-Part2/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/1.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/2.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/3.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/4.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/5.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/6.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/7.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/8.jpg" alt="" >
-</div><br><br>
-
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Amber #GenshinImpact <br>
-#アンバー #原神
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art :<br><a href="https://x.com/nowlasd">@nowlasd</a><br><br>🪔 Pixiv : <a href="https://www.pixiv.net/users/61289463/">https://www.pixiv.net/users/61289463/</a></p>
-<p>📎 Link : <br><br><a href="https://www.pixiv.net/artworks/92043621">1</a> <a href="https://www.pixiv.net/artworks/92112811">2</a> <a href="https://www.pixiv.net/artworks/92215960">3</a> <a href="https://www.pixiv.net/artworks/92285085">4</a> <br><br><a href="https://www.pixiv.net/artworks/92417296">5</a> <a href="https://www.pixiv.net/artworks/92566153">6</a> <a href="https://www.pixiv.net/artworks/92755286">7</a> <a href="https://www.pixiv.net/artworks/92899587">8</a></p>
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Amber Yandere Part1</title>
-    <url>/2025/10/24/ETC/Genshin-Cartoons/Genshin-Impact-Amber-Yandere-Part1/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/8.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part1/1.png" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/8.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part1/2.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/8.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part1/3.jpg" alt="" >
-</div><br><br>
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Amber #GenshinImpact <br>
-#アンバー #原神
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art : <a href="https://x.com/nowlasd">@nowlasd</a> <br><br>🪔 Pixiv : <a href="https://www.pixiv.net/users/61289463/">https://www.pixiv.net/users/61289463/</a></p>
-<p>📎Link : <a href="https://www.pixiv.net/artworks/91426879">1</a> <a href="https://www.pixiv.net/artworks/91688610">2</a> <a href="https://www.pixiv.net/artworks/91800065">3</a></p>
-<p>☕ The First Discovery :<br><a href="https://arca.live/b/genshin/67142190">https://arca.live/b/genshin/67142190</a><br><a href="https://m.blog.naver.com/zenio3700/222980406353">https://m.blog.naver.com/zenio3700/222980406353</a></p>
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Sucrose Research Diary</title>
-    <url>/2025/08/24/ETC/Genshin-Cartoons/Genshin-Impact-Sucrose-Research-Diary/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/1.%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9%E3%81%AE%E7%A0%94%E7%A9%B6%E6%97%A5%E8%AA%8C/1.jpg" alt="" >
-</div><br><br>
-
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/1.%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9%E3%81%AE%E7%A0%94%E7%A9%B6%E6%97%A5%E8%AA%8C/2.jpg" alt="" >
-</div>
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Sucrose #GenshinImpact #Klee <br>
-#スクロース #原神 #クレー
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><blockquote class="twitter-tweet"><p lang="ja" dir="ltr">推しの誕生日…言葉は要らない…<a href="https://twitter.com/hashtag/%E5%8E%9F%E7%A5%9E?src=hash&amp;ref_src=twsrc%5Etfw">#原神</a> <a href="https://twitter.com/hashtag/GenshinImpact?src=hash&amp;ref_src=twsrc%5Etfw">#GenshinImpact</a> <a href="https://twitter.com/hashtag/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9?src=hash&amp;ref_src=twsrc%5Etfw">#スクロース</a> <a href="https://twitter.com/hashtag/Sucrose?src=hash&amp;ref_src=twsrc%5Etfw">#Sucrose</a> <a href="https://twitter.com/hashtag/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9%E7%94%9F%E8%AA%95%E7%A5%AD2021?src=hash&amp;ref_src=twsrc%5Etfw">#スクロース生誕祭2021</a> <a href="https://twitter.com/hashtag/%E5%8E%9F%E7%A5%9E_%E3%82%AD%E3%83%A3%E3%83%A9%E7%94%9F%E8%AA%95%E7%A5%AD?src=hash&amp;ref_src=twsrc%5Etfw">#原神_キャラ生誕祭</a> <a href="https://t.co/8lJS6ERZCV">pic.twitter.com/8lJS6ERZCV</a></p>&mdash; アリクイのイカク (@arikuigames1105) <a href="https://twitter.com/arikuigames1105/status/1463885185875808261?ref_src=twsrc%5Etfw">November 25, 2021</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-
-
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】I Drew A Fluffy, Intimate Paimon Manga</title>
-    <url>/2025/12/15/ETC/Genshin-Cartoons/Genshin-Impact-I-Drew-A-Fluffy-Intimate-Paimon-Manga/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/1.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/2.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/3.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/4.jpg" alt="" >
-</div><br><br>
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Japanese Lnguage</summary>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/1.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/2.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/3.jpg" alt="" >
-</div><br><br>
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/4.jpg" alt="" >
-</div><br><br>
-</details>
-<!-- 접은 글 끝 -->
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 korean Lnguage</summary>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/1.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/2.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/3.jpg" alt="" >
-</div><br><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/4.jpg" alt="" >
-</div><br><br>
-</details>
-<!-- 접은 글 끝 -->
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Aether #Paimon #GenshinImpact <br>
-#空 #パイモン #原神
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art : <a href="https://x.com/sleepfool?s=20">@sleepfool</a> <br><br>🪔 Pixiv : <a href="https://www.pixiv.net/pixiv.net/users/9574249">https://www.pixiv.net/pixiv.net/users/9574249</a></p>
-<p>📎Link : <a href="https://x.com/sleepfool/status/1320749632163434497">Deleted</a></p>
-<p>☕ The First Discovery :<br><a href="https://bbs.ruliweb.com/etcs/board/300780/read/49381394">https://bbs.ruliweb.com/etcs/board/300780/read/49381394</a></p>
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Hungry Mona and Dodoco Bomb</title>
-    <url>/2025/09/14/ETC/Genshin-Cartoons/Hungry-Mona-And-Dodoco-Bomb/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/3.%20Hungry%20Mona%20and%20Dodoco%20Bomb/1.jpg" alt="" >
-</div><br><br>
-
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/3.%20Hungry%20Mona%20and%20Dodoco%20Bomb/2.jpg" alt="" >
-</div><br><br>
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
-#Mona #Klee #Dodoco <br>
-#GenshinImpact <br>
-#クレー #モナ #ドドコ <Br> 
-#原神 <Br>
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><h3 id="Unknown"><a href="#Unknown" class="headerlink" title="Unknown"></a>Unknown</h3><div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Sucrose Sweet Flower Collecting</title>
-    <url>/2025/09/29/ETC/Genshin-Cartoons/Sweet-Flower-Collecting-Sucrose/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/1.png" alt="">
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/2.png" alt="">
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/3.png" alt="">
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/4.png" alt="">
-</div><br>
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
- <br>
-#GenshinImpact #Sucrose<br>
-#スクロース(原神) #原神<Br> 
- <Br>
-</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>📎 Art : <a href="https://x.com/GS_pno/">@GS_pno</a></p>
-<p>📎 Link : <a href="https://twitter.com/GS_pno/status/1357425415770394624?s=19">Deleted</a></p>
-<p>📎 The First Discovery :<br><a href="https://arca.live/b/genshin/20890197?mode=best&category=%EB%A7%8C%ED%99%94&target=all&keyword=&p=4">https://arca.live/b/genshin/20890197?mode=best&amp;category=%EB%A7%8C%ED%99%94&amp;target=all&amp;keyword=&amp;p=4</a></p>
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Genshin Impact】Title Unknown 1</title>
-    <url>/2025/09/29/ETC/Genshin-Cartoons/Title-Unknown-1/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/6.%E3%80%90Genshin%20Impact%E3%80%91%20Title%20Unknown%201/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
-</div>
-<br><br>
-
-<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
-/1.jpg" alt="">
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
-/2.jpg" alt="">
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
-/3.jpg" alt="">
-</div><br>
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
-/4.jpg" alt="">
-</div><br>
-
-<h2 id="Bonus"><a href="#Bonus" class="headerlink" title="Bonus"></a>Bonus</h2><!-- 접은 글 시작 -->
-<details>
-<summary><a style="font-size: 18px;">🪔Click To Bonus</a> </summary>
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/6.%E3%80%90Genshin%20Impact%E3%80%91%20Title%20Unknown%201/Bonus.jpg" alt="">
-</div><br>
-</details>
-<!-- 접은 글 끝 -->
-<br><br>
-
-<!-- 접은 글 시작 -->
-<details>
-<summary>👉 Click to expand </summary>
- <br>
-#GenshinImpact #Venti<br>
-#Tartaglia #Fischl #Amber #Ganyu<Br>
-#ウェンティ(原神) #原神(原神)<Br> 
-#タルタリヤ(原神) #フィッシュル(原神)<Br>
-#アンバー(原神) #カンウ(原神)</details>
-<!-- 접은 글 끝 -->
-
-<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>📎 Art : <a href="https://x.com/GS_pno/">@GS_pno</a></p>
-<p>📎 Link : <a href="https://twitter.com/GS_pno/status/1357425415770394624?s=19">Deleted</a></p>
-<p>📎 The First Discovery :<br><a href="https://arca.live/b/genshin/20890197?mode=best&category=%EB%A7%8C%ED%99%94&target=all&keyword=&p=4">https://arca.live/b/genshin/20890197?mode=best&amp;category=%EB%A7%8C%ED%99%94&amp;target=all&amp;keyword=&amp;p=4</a></p>
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>(ETC) Taking a Break</category>
-        <category>【Genshin】Cartoons</category>
-      </categories>
-      <tags>
-        <tag>ETC</tag>
+        <tag>Baekjoon</tag>
       </tags>
   </entry>
   <entry>
@@ -871,87 +205,6 @@
 <br><br><br>
 <div class="left-img">
 <img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/10998/10998_3.png" alt="미리보기 방지" width="580">
-</div>  
-
-<p><br> <br> <br> <br> <br> <br> <br> <br> <br></p>
-<div style="text-align: center;">
-<p style="font-size: 30px; color: #2844e2ff;"> 終わり</p>
-</div>
-
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>DevDiary</category>
-        <category>Baekjoon(JP)</category>
-      </categories>
-      <tags>
-        <tag>Baekjoon</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>『ベクジュン·アルゴリズム』A/B</title>
-    <url>/2023/07/04/DevDiary/Baekjoon/Baekjoon_1008/</url>
-    <content><![CDATA[<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-<div style="text-align: center;">
-<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/Baekjoon.png" alt="미리보기 방지" width="450">
-</div>
-
-<style>
-.left-img {
-  float: left;
-  margin-right: 320; /* 텍스트와 간격 */
-}
-</style>
-
-
-<h2 id="ベクジュン·アルゴリズム-A-B"><a href="#ベクジュン·アルゴリズム-A-B" class="headerlink" title="[ベクジュン·アルゴリズム]  A&#x2F;B"></a>[ベクジュン·アルゴリズム]  A&#x2F;B</h2><br>
-
-<h2 id="1008"><a href="#1008" class="headerlink" title="1008"></a>1008</h2><br>
-
-<h3 id="指紋表示"><a href="#指紋表示" class="headerlink" title="指紋表示"></a>指紋表示</h3><p>📎Link : <br><br><a href="https://www.acmicpc.net/problem/1008">https://www.acmicpc.net/problem/1008</a></p>
-<p>使用言語:C#(.NET)</p>
-<p>アルゴリズム:実装、四則演算</p>
-<div class="left-img">
-<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/1008.jpg" alt="미리보기 방지" width="250%">
-</div> <br> <br><br><br><br><br><br><br><br><br><br>
-
-<br>
-
-
-<h3 id="解答『かいとう』"><a href="#解答『かいとう』" class="headerlink" title="解答『かいとう』"></a>解答『かいとう』</h3><br>
-
-<h3 id="コード"><a href="#コード" class="headerlink" title="コード"></a>コード</h3><figure class="highlight c#"><table><tr><td class="code"><pre><span class="line"><span class="keyword">using</span> System;</span><br><span class="line"><span class="keyword">using</span> System.Collections.Generic;</span><br><span class="line"><span class="keyword">using</span> System.Linq;</span><br><span class="line"></span><br><span class="line"><span class="keyword">namespace</span> <span class="title">boj</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">class</span> <span class="title">Program</span></span><br><span class="line">    &#123;</span><br><span class="line">        <span class="function"><span class="keyword">static</span> <span class="keyword">void</span> <span class="title">Main</span>(<span class="params"><span class="built_in">string</span>[] <span class="keyword">args</span></span>)</span></span><br><span class="line">        &#123;</span><br><span class="line">            <span class="built_in">string</span>[] s = Console.ReadLine().Split();</span><br><span class="line"></span><br><span class="line">            Console.WriteLine(<span class="built_in">double</span>.Parse(s[<span class="number">0</span>]) / <span class="built_in">double</span>.Parse(s[<span class="number">1</span>]));</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<br>
-
-<h3 id="結果『けっか』"><a href="#結果『けっか』" class="headerlink" title="結果『けっか』"></a>結果『けっか』</h3><br>
-<div class="left-img">
-<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/1008_2.png" alt="미리보기 방지" width="580">
-</div>  
-<br><br><br>
-<br><br><br>
-<div class="left-img">
-<img src="https://pihne22710.github.io/PostImages/DevDiary/Baekjoon(JP)/1008/1008_3.png" alt="미리보기 방지" width="580">
 </div>  
 
 <p><br> <br> <br> <br> <br> <br> <br> <br> <br></p>
@@ -1618,63 +871,6 @@
       </tags>
   </entry>
   <entry>
-    <title>『C Programming』Random Draw</title>
-    <url>/2025/08/24/DevDiary/C%20Programming/C-Programming-Random-Draw/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<p style="text-align:center">
-<img border="0" width="60%" height="70%" src="https://pihne22710.github.io/PostImages/DevDiary/etc/C_Programming/0.png"><br></p>
-
-<p>🎼Songs I listened to whilst writing🎼</p>
-<ul>
-<li>Mermaid Melody Pichi Pichi Pitch OST</li>
-<li>Genshin Impact OST For Mondstadt</li>
-<li>Bullet Heaven 2 OST : Powerful and Bright</li>
-<li>Fallen Blood (OblivionAXiS Remix) | Epic Battle Fantasy 4</li>
-</ul>
-<br>
-
-<h2 id="C-Programming-Random-Draw"><a href="#C-Programming-Random-Draw" class="headerlink" title="[C Programming]Random Draw"></a>[C Programming]Random Draw</h2><p>Right, so this past Friday,<br>before the weekend proper,<br>I’d put up a poll on Twitter (X) to choose which</p>
-<p>Genshin Impact character to draw this time.</p>
-<p>But, as it often goes with these things,<br>I didn’t quite get a conclusive result.</p>
-<p>So, in the end, I ended up having to just knock up a<br>C program myself to make the final decision.</p>
-<h3 id="💻Code"><a href="#💻Code" class="headerlink" title="💻Code"></a>💻Code</h3><figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;time.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="type">char</span> names[<span class="number">4</span>][<span class="number">50</span>];  <span class="comment">// Store names (up to 49 characters each)</span></span><br><span class="line">    <span class="type">int</span> n = <span class="number">4</span>;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// User input</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Please enter 4 names:\n&quot;</span>);</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;Name %d:\n&quot;</span>, i + <span class="number">1</span>);</span><br><span class="line">        fgets(names[i], <span class="keyword">sizeof</span>(names[i]), <span class="built_in">stdin</span>);</span><br><span class="line"></span><br><span class="line">        <span class="comment">// Remove trailing newline from fgets</span></span><br><span class="line">        <span class="type">size_t</span> len = <span class="built_in">strlen</span>(names[i]);</span><br><span class="line">        <span class="keyword">if</span> (len &gt; <span class="number">0</span> &amp;&amp; names[i][len - <span class="number">1</span>] == <span class="string">&#x27;\n&#x27;</span>) &#123;</span><br><span class="line">            names[i][len - <span class="number">1</span>] = <span class="string">&#x27;\0&#x27;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Set random seed</span></span><br><span class="line">    srand((<span class="type">unsigned</span> <span class="type">int</span>)time(<span class="literal">NULL</span>));</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Select a random index</span></span><br><span class="line">    <span class="type">int</span> winner = rand() % n;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// Output result</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;\n🎉 Result of the draw! The winner is: %s 🎉\n&quot;</span>, names[winner]);</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-
-<h3 id="🪔Result"><a href="#🪔Result" class="headerlink" title="🪔Result"></a>🪔Result</h3><div style="text-alingn: right;">
-<p style="text-align:center">
-<img border="0" width="60%" height="70%" src="https://pihne22710.github.io/PostImages/DevDiary/etc/C_Programming/2.png">
-</div><br></p>
-
-<br>
-
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>DevDiary</category>
-        <category>C Programming</category>
-      </categories>
-      <tags>
-        <tag>C Programming</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>(Linux) Debian Linux LunarVim Install</title>
     <url>/2025/08/06/DevDiary/Debian%20Linux/Debian-Linux-LunarVim-Install/</url>
     <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1745,56 +941,6 @@
       </categories>
       <tags>
         <tag>Debian Linux</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>【Kali Linux】 Adjusting screen size using VirtualBox Guest Additions</title>
-    <url>/2026/11/05/DevDiary/Kali%20Linux/Adjusting%20screen%20size%20using%20VirtualBox%20Guest%20Additions%20in%20Kali%20Linux/</url>
-    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<h1 id="Kali-Linux-Adjusting-screen-size-using-VirtualBox-Guest-Additions-in-Kali-Linux"><a href="#Kali-Linux-Adjusting-screen-size-using-VirtualBox-Guest-Additions-in-Kali-Linux" class="headerlink" title="[Kali Linux] Adjusting screen size using VirtualBox Guest Additions in Kali Linux"></a>[Kali Linux] Adjusting screen size using VirtualBox Guest Additions in Kali Linux</h1><p style="text-align:center">
-<img border="0" width="400" height="400" src="https://github.com/Lucy8480/KuraiLuna4.github.io/blob/master/images/2026/11/Kali-linux/Kali-linux-Virtual-box-guest-addition/Kali-linux-Virtual-box-guest-addition.png?raw=true"><br></p>
-<br>
-Hi, <br>
-Let's look at how to adjust the screen size using <br>
-VirtualBox Guest Additions in Kali Linux <br>
-
-<br>
-
-<h2 id="Plan-1"><a href="#Plan-1" class="headerlink" title="Plan 1"></a>Plan 1</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line">$ apt-get install dkms -y</span><br><span class="line">$ /etc/init.d/vboxadd setup</span><br><span class="line"></span><br><span class="line">$ apt-get update &amp;&amp; apt-get install -y linux-headers-$(<span class="built_in">uname</span> -r)</span><br><span class="line"></span><br><span class="line"><span class="comment"># In VirtualBox, go to the menu and click</span></span><br><span class="line"><span class="comment"># &#x27;Insert Guest Additions CD image&#x27;.</span></span><br><span class="line"></span><br><span class="line">$ <span class="built_in">cd</span> /media/cdrom0</span><br><span class="line">$ <span class="built_in">cp</span> VBoxLinux* /root</span><br><span class="line">$ <span class="built_in">cd</span> /root</span><br><span class="line">$ <span class="built_in">chmod</span> 755 VBoxLinux*</span><br><span class="line">$ ./VBoxLinux*</span><br><span class="line"> </span><br><span class="line">$ reboot</span><br><span class="line"></span><br></pre></td></tr></table></figure>
-
-<h2 id="Plan-2"><a href="#Plan-2" class="headerlink" title="Plan 2"></a>Plan 2</h2><p><img border="0" width="500" height="400" src="https://github.com/Lucy8480/KuraiLuna4.github.io/blob/master/images/2026/11/Kali-linux/Kali-linux-Virtual-box-guest-addition/2026-11-05.png?raw=true"><br></p><br><br></p>
-<p>By changing the Graphics Controller to <code>VBoxVGA</code> as shown below,<br><br>you can adjust the screen size and control it in full-screen mode.</p>
-<p style="font-size: 25px; color: #2844e2ff;"> Done</p>
-</div>
-
-
-
-<div id="disqus_thread"></div>
-<script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
-    var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
-    };
-    */
-    (function() { // DON'T EDIT BELOW THIS LINE
-    var d = document, s = d.createElement('script');
-    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-</script>
-<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
-      <categories>
-        <category>DevDiary</category>
-        <category>Kali Linux</category>
-      </categories>
-      <tags>
-        <tag>Kali Linux</tag>
       </tags>
   </entry>
   <entry>
@@ -1970,6 +1116,56 @@ VirtualBox Guest Additions in Kali Linux <br>
 <!-- End of collapsed section -->
 
 ]]></content>
+      <categories>
+        <category>DevDiary</category>
+        <category>Kali Linux</category>
+      </categories>
+      <tags>
+        <tag>Kali Linux</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Kali Linux】 Adjusting screen size using VirtualBox Guest Additions</title>
+    <url>/2026/11/05/DevDiary/Kali%20Linux/Adjusting%20screen%20size%20using%20VirtualBox%20Guest%20Additions%20in%20Kali%20Linux/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<h1 id="Kali-Linux-Adjusting-screen-size-using-VirtualBox-Guest-Additions-in-Kali-Linux"><a href="#Kali-Linux-Adjusting-screen-size-using-VirtualBox-Guest-Additions-in-Kali-Linux" class="headerlink" title="[Kali Linux] Adjusting screen size using VirtualBox Guest Additions in Kali Linux"></a>[Kali Linux] Adjusting screen size using VirtualBox Guest Additions in Kali Linux</h1><p style="text-align:center">
+<img border="0" width="400" height="400" src="https://github.com/Lucy8480/KuraiLuna4.github.io/blob/master/images/2026/11/Kali-linux/Kali-linux-Virtual-box-guest-addition/Kali-linux-Virtual-box-guest-addition.png?raw=true"><br></p>
+<br>
+Hi, <br>
+Let's look at how to adjust the screen size using <br>
+VirtualBox Guest Additions in Kali Linux <br>
+
+<br>
+
+<h2 id="Plan-1"><a href="#Plan-1" class="headerlink" title="Plan 1"></a>Plan 1</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"></span><br><span class="line">$ apt-get install dkms -y</span><br><span class="line">$ /etc/init.d/vboxadd setup</span><br><span class="line"></span><br><span class="line">$ apt-get update &amp;&amp; apt-get install -y linux-headers-$(<span class="built_in">uname</span> -r)</span><br><span class="line"></span><br><span class="line"><span class="comment"># In VirtualBox, go to the menu and click</span></span><br><span class="line"><span class="comment"># &#x27;Insert Guest Additions CD image&#x27;.</span></span><br><span class="line"></span><br><span class="line">$ <span class="built_in">cd</span> /media/cdrom0</span><br><span class="line">$ <span class="built_in">cp</span> VBoxLinux* /root</span><br><span class="line">$ <span class="built_in">cd</span> /root</span><br><span class="line">$ <span class="built_in">chmod</span> 755 VBoxLinux*</span><br><span class="line">$ ./VBoxLinux*</span><br><span class="line"> </span><br><span class="line">$ reboot</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h2 id="Plan-2"><a href="#Plan-2" class="headerlink" title="Plan 2"></a>Plan 2</h2><p><img border="0" width="500" height="400" src="https://github.com/Lucy8480/KuraiLuna4.github.io/blob/master/images/2026/11/Kali-linux/Kali-linux-Virtual-box-guest-addition/2026-11-05.png?raw=true"><br></p><br><br></p>
+<p>By changing the Graphics Controller to <code>VBoxVGA</code> as shown below,<br><br>you can adjust the screen size and control it in full-screen mode.</p>
+<p style="font-size: 25px; color: #2844e2ff;"> Done</p>
+</div>
+
+
+
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
       <categories>
         <category>DevDiary</category>
         <category>Kali Linux</category>
@@ -2287,7 +1483,7 @@ https://mentha2.tistory.com/211 [행궁동 데이터 엔지니어:티스토리]
       </tags>
   </entry>
   <entry>
-    <title></title>
+    <title>How to Use Disk Partition (Diskpart) Commands</title>
     <url>/2026/12/19/DevDiary/Windows/How-to-Use-Disk-Partition-(Diskpart)-Commands/</url>
     <content><![CDATA[<h1 id="How-to-Use-Disk-Partition-Diskpart-Commands"><a href="#How-to-Use-Disk-Partition-Diskpart-Commands" class="headerlink" title="How to Use Disk Partition (Diskpart) Commands"></a>How to Use Disk Partition (Diskpart) Commands</h1><p>To partition disks in Windows OS,<br>you usually use “Computer Management → Storage → Disk Management,”<br>and you can also perform the same tasks using the <code>diskpart.exe</code> command <br></p>
 <pre><code class="language-bash">C:\Windows\system32&gt;diskpart
@@ -2433,6 +1629,13 @@ DISKPART&gt; exit
 </code></pre>
 <p>Now restart the computer.</p>
 ]]></content>
+      <categories>
+        <category>DevDiary</category>
+        <category>Windows</category>
+      </categories>
+      <tags>
+        <tag>Windows</tag>
+      </tags>
   </entry>
   <entry>
     <title>미국 배당주 심플계산기</title>
@@ -2612,6 +1815,810 @@ DISKPART&gt; exit
       </categories>
       <tags>
         <tag>etc</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Aether Cooking For Lisa</title>
+    <url>/2025/09/18/ETC/Genshin-Cartoons/Aether-Cooking-For-Lisa/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/1-.jpg" alt="" >
+</div><br>
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Korean </summary>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/1.webp" alt="" >
+</div>
+ <Br>
+</details>
+<!-- 접은 글 끝 -->
+<br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Lisa #LisaMinci #Aether <br>
+#GenshinImpact <br>
+#リサ #空(原神) #原神 <Br> 
+ <Br>
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🪔 Art : <a href="https://x.com/yuushibadesu">@yuushibadesu</a><br><br></p>
+<h3 id="📎-Link-Unknown"><a href="#📎-Link-Unknown" class="headerlink" title="📎 Link :  Unknown"></a>📎 Link :  Unknown</h3><div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Chilumi Comic 1</title>
+    <url>/2026/11/05/ETC/Genshin-Cartoons/Chilumi-Comic-1/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/Chilumi-Comic-1.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to  See Cartoon </summary>
+<br>
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/1.png" alt="" >
+</div><br>
+
+<br>
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/2.jpg" alt="" >
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/3.jpg" alt="" >
+</div><br>
+
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/4.jpg" alt="" >
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/5.png" alt="" >
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/6.png" alt="" >
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/7.png" alt="" >
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/8.png" alt="" >
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://raw.githubusercontent.com/Lucy8480/KuraiLuna4.github.io/refs/heads/master/images/2026/11/Genshin-Cartoons/Chilumi%20Comic%201/9.png" alt="" >
+</div><br>
+ <Br>
+</details>
+<!-- 접은 글 끝 -->
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Childe #Lumine <br>
+#GenshinImpact <br>
+ <Br>
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🪔 Art : Unknown<br><br></p>
+<h3 id="📎-Link-Unknown"><a href="#📎-Link-Unknown" class="headerlink" title="📎 Link :  Unknown"></a>📎 Link :  Unknown</h3><div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Cartoons】Klee Birthday 2025</title>
+    <url>/2025/08/27/ETC/Genshin-Cartoons/Genshin-Cartoons-Klee-Birthday-2025/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/1.jpg" alt="" >
+</div><br><br>
+
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/2.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/3.jpg" alt="" >
+</div>
+<br>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/2.Klee%20Birthday%202025/4.jpg" alt="" >
+</div>
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Alice #Klee #Dodoco #Kaeya #Jean<br>
+#GenshinImpact #KleeBirthday2025 <br>
+#クレー #アリス #ドドコ #ジン <Br> 
+#ガイア・アルベリヒ #原神 <Br>
+#クレー生誕祭2025 
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><blockquote class="twitter-tweet"><p lang="en" dir="ltr">I’m late；▽； but happy birthday, Klee!!!🎉💣🎉🍀<br> Alice gives Klee a wonderful present every year！🎁✨<a href="https://twitter.com/hashtag/%E3%82%AF%E3%83%AC%E3%83%BC%E7%94%9F%E8%AA%95%E7%A5%AD2025?src=hash&amp;ref_src=twsrc%5Etfw">#クレー生誕祭2025</a> <a href="https://twitter.com/hashtag/Klee?src=hash&amp;ref_src=twsrc%5Etfw">#Klee</a> <a href="https://t.co/UUSfAmo2Ub">pic.twitter.com/UUSfAmo2Ub</a></p>&mdash; えんぴつ　原神 (@a_kaeyada) <a href="https://twitter.com/a_kaeyada/status/1949579775393354177?ref_src=twsrc%5Etfw">July 27, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+
+
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Amber Pumpkin</title>
+    <url>/2025/10/24/ETC/Genshin-Cartoons/Genshin-Impact-Amber-Pumpkin/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/7.%E3%80%90Genshin%20Impact%E3%80%91Amber%20Pumpkin/1.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/7.%E3%80%90Genshin%20Impact%E3%80%91Amber%20Pumpkin/2.jpg" alt="" >
+</div><br><br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Amber #GenshinImpact <br>
+#アンバー #原神
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art : <a href="https://x.com/nowlasd">@nowlasd</a><br>🪔 Pixiv : <a href="https://www.pixiv.net/users/61289463/">https://www.pixiv.net/users/61289463/</a></p>
+<p>📎 Link : <a href="https://www.pixiv.net/artworks/93766571">1</a></p>
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Amber Yandere Part1</title>
+    <url>/2025/10/24/ETC/Genshin-Cartoons/Genshin-Impact-Amber-Yandere-Part1/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/8.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part1/1.png" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/8.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part1/2.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/8.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part1/3.jpg" alt="" >
+</div><br><br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Amber #GenshinImpact <br>
+#アンバー #原神
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art : <a href="https://x.com/nowlasd">@nowlasd</a> <br><br>🪔 Pixiv : <a href="https://www.pixiv.net/users/61289463/">https://www.pixiv.net/users/61289463/</a></p>
+<p>📎Link : <a href="https://www.pixiv.net/artworks/91426879">1</a> <a href="https://www.pixiv.net/artworks/91688610">2</a> <a href="https://www.pixiv.net/artworks/91800065">3</a></p>
+<p>☕ The First Discovery :<br><a href="https://arca.live/b/genshin/67142190">https://arca.live/b/genshin/67142190</a><br><a href="https://m.blog.naver.com/zenio3700/222980406353">https://m.blog.naver.com/zenio3700/222980406353</a></p>
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Amber Yandere Part 2</title>
+    <url>/2025/10/23/ETC/Genshin-Cartoons/Genshin-Impact-Amber-Yandere-Part2/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/1.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/2.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/3.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/4.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/5.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/6.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/7.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/9.%E3%80%90Genshin%20Impact%E3%80%91%20Amber%20Yandere%20Part2/8.jpg" alt="" >
+</div><br><br>
+
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Amber #GenshinImpact <br>
+#アンバー #原神
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art :<br><a href="https://x.com/nowlasd">@nowlasd</a><br><br>🪔 Pixiv : <a href="https://www.pixiv.net/users/61289463/">https://www.pixiv.net/users/61289463/</a></p>
+<p>📎 Link : <br><br><a href="https://www.pixiv.net/artworks/92043621">1</a> <a href="https://www.pixiv.net/artworks/92112811">2</a> <a href="https://www.pixiv.net/artworks/92215960">3</a> <a href="https://www.pixiv.net/artworks/92285085">4</a> <br><br><a href="https://www.pixiv.net/artworks/92417296">5</a> <a href="https://www.pixiv.net/artworks/92566153">6</a> <a href="https://www.pixiv.net/artworks/92755286">7</a> <a href="https://www.pixiv.net/artworks/92899587">8</a></p>
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】I Drew A Fluffy, Intimate Paimon Manga</title>
+    <url>/2025/12/15/ETC/Genshin-Cartoons/Genshin-Impact-I-Drew-A-Fluffy-Intimate-Paimon-Manga/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/1.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/2.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/3.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/E/4.jpg" alt="" >
+</div><br><br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Japanese Lnguage</summary>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/1.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/2.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/3.jpg" alt="" >
+</div><br><br>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/4.jpg" alt="" >
+</div><br><br>
+</details>
+<!-- 접은 글 끝 -->
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 korean Lnguage</summary>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/1.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/2.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/3.jpg" alt="" >
+</div><br><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/10.%E3%80%90Genshin%20Impact%E3%80%91I%20drew%20a%20fluffy,%20intimate%20Paimon%20manga!/K/4.jpg" alt="" >
+</div><br><br>
+</details>
+<!-- 접은 글 끝 -->
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Aether #Paimon #GenshinImpact <br>
+#空 #パイモン #原神
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>🎨 Art : <a href="https://x.com/sleepfool?s=20">@sleepfool</a> <br><br>🪔 Pixiv : <a href="https://www.pixiv.net/pixiv.net/users/9574249">https://www.pixiv.net/pixiv.net/users/9574249</a></p>
+<p>📎Link : <a href="https://x.com/sleepfool/status/1320749632163434497">Deleted</a></p>
+<p>☕ The First Discovery :<br><a href="https://bbs.ruliweb.com/etcs/board/300780/read/49381394">https://bbs.ruliweb.com/etcs/board/300780/read/49381394</a></p>
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Sucrose Research Diary</title>
+    <url>/2025/08/24/ETC/Genshin-Cartoons/Genshin-Impact-Sucrose-Research-Diary/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/1.%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9%E3%81%AE%E7%A0%94%E7%A9%B6%E6%97%A5%E8%AA%8C/1.jpg" alt="" >
+</div><br><br>
+
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/1.%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9%E3%81%AE%E7%A0%94%E7%A9%B6%E6%97%A5%E8%AA%8C/2.jpg" alt="" >
+</div>
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Sucrose #GenshinImpact #Klee <br>
+#スクロース #原神 #クレー
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><blockquote class="twitter-tweet"><p lang="ja" dir="ltr">推しの誕生日…言葉は要らない…<a href="https://twitter.com/hashtag/%E5%8E%9F%E7%A5%9E?src=hash&amp;ref_src=twsrc%5Etfw">#原神</a> <a href="https://twitter.com/hashtag/GenshinImpact?src=hash&amp;ref_src=twsrc%5Etfw">#GenshinImpact</a> <a href="https://twitter.com/hashtag/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9?src=hash&amp;ref_src=twsrc%5Etfw">#スクロース</a> <a href="https://twitter.com/hashtag/Sucrose?src=hash&amp;ref_src=twsrc%5Etfw">#Sucrose</a> <a href="https://twitter.com/hashtag/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9%E7%94%9F%E8%AA%95%E7%A5%AD2021?src=hash&amp;ref_src=twsrc%5Etfw">#スクロース生誕祭2021</a> <a href="https://twitter.com/hashtag/%E5%8E%9F%E7%A5%9E_%E3%82%AD%E3%83%A3%E3%83%A9%E7%94%9F%E8%AA%95%E7%A5%AD?src=hash&amp;ref_src=twsrc%5Etfw">#原神_キャラ生誕祭</a> <a href="https://t.co/8lJS6ERZCV">pic.twitter.com/8lJS6ERZCV</a></p>&mdash; アリクイのイカク (@arikuigames1105) <a href="https://twitter.com/arikuigames1105/status/1463885185875808261?ref_src=twsrc%5Etfw">November 25, 2021</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+
+
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Hungry Mona and Dodoco Bomb</title>
+    <url>/2025/09/14/ETC/Genshin-Cartoons/Hungry-Mona-And-Dodoco-Bomb/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/4.%E3%80%90Genshin%20Impact%E3%80%91Aether%20Cooking%20For%20Lisa/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/3.%20Hungry%20Mona%20and%20Dodoco%20Bomb/1.jpg" alt="" >
+</div><br><br>
+
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/3.%20Hungry%20Mona%20and%20Dodoco%20Bomb/2.jpg" alt="" >
+</div><br><br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+#Mona #Klee #Dodoco <br>
+#GenshinImpact <br>
+#クレー #モナ #ドドコ <Br> 
+#原神 <Br>
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><h3 id="Unknown"><a href="#Unknown" class="headerlink" title="Unknown"></a>Unknown</h3><div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Sucrose Sweet Flower Collecting</title>
+    <url>/2025/09/29/ETC/Genshin-Cartoons/Sweet-Flower-Collecting-Sucrose/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/1.png" alt="">
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/2.png" alt="">
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/3.png" alt="">
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/5.%E3%80%90Genshin%20Impact%E3%80%91Sweet%20Flower%20Collecting%20Sucrose/Original/4.png" alt="">
+</div><br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+ <br>
+#GenshinImpact #Sucrose<br>
+#スクロース(原神) #原神<Br> 
+ <Br>
+</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>📎 Art : <a href="https://x.com/GS_pno/">@GS_pno</a></p>
+<p>📎 Link : <a href="https://twitter.com/GS_pno/status/1357425415770394624?s=19">Deleted</a></p>
+<p>📎 The First Discovery :<br><a href="https://arca.live/b/genshin/20890197?mode=best&category=%EB%A7%8C%ED%99%94&target=all&keyword=&p=4">https://arca.live/b/genshin/20890197?mode=best&amp;category=%EB%A7%8C%ED%99%94&amp;target=all&amp;keyword=&amp;p=4</a></p>
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>【Genshin Impact】Title Unknown 1</title>
+    <url>/2025/09/29/ETC/Genshin-Cartoons/Title-Unknown-1/</url>
+    <content><![CDATA[<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/6.%E3%80%90Genshin%20Impact%E3%80%91%20Title%20Unknown%201/%E3%80%90Genshin%E3%80%91Cartoons.png" alt="" width="400" height="300">
+</div>
+<br><br>
+
+<h2 id="Cartoon"><a href="#Cartoon" class="headerlink" title="Cartoon"></a>Cartoon</h2><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
+/1.jpg" alt="">
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
+/2.jpg" alt="">
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
+/3.jpg" alt="">
+</div><br>
+
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC) Taking a Break/【Genshin】Cartoons/6.【Genshin Impact】 Title Unknown 1
+/4.jpg" alt="">
+</div><br>
+
+<h2 id="Bonus"><a href="#Bonus" class="headerlink" title="Bonus"></a>Bonus</h2><!-- 접은 글 시작 -->
+<details>
+<summary><a style="font-size: 18px;">🪔Click To Bonus</a> </summary>
+<div style="text-align: center;">
+<img src="https://pihne22710.github.io/PostImages/(ETC)%20Taking%20a%20Break/%E3%80%90Genshin%E3%80%91Cartoons/6.%E3%80%90Genshin%20Impact%E3%80%91%20Title%20Unknown%201/Bonus.jpg" alt="">
+</div><br>
+</details>
+<!-- 접은 글 끝 -->
+<br><br>
+
+<!-- 접은 글 시작 -->
+<details>
+<summary>👉 Click to expand </summary>
+ <br>
+#GenshinImpact #Venti<br>
+#Tartaglia #Fischl #Amber #Ganyu<Br>
+#ウェンティ(原神) #原神(原神)<Br> 
+#タルタリヤ(原神) #フィッシュル(原神)<Br>
+#アンバー(原神) #カンウ(原神)</details>
+<!-- 접은 글 끝 -->
+
+<h2 id="Source"><a href="#Source" class="headerlink" title="Source"></a>Source</h2><p>📎 Art : <a href="https://x.com/GS_pno/">@GS_pno</a></p>
+<p>📎 Link : <a href="https://twitter.com/GS_pno/status/1357425415770394624?s=19">Deleted</a></p>
+<p>📎 The First Discovery :<br><a href="https://arca.live/b/genshin/20890197?mode=best&category=%EB%A7%8C%ED%99%94&target=all&keyword=&p=4">https://arca.live/b/genshin/20890197?mode=best&amp;category=%EB%A7%8C%ED%99%94&amp;target=all&amp;keyword=&amp;p=4</a></p>
+<div id="disqus_thread"></div>
+<script>
+    /**
+    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
+    /*
+    var disqus_config = function () {
+    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+    };
+    */
+    (function() { // DON'T EDIT BELOW THIS LINE
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cang-jing-runa.disqus.com/embed.js';
+    s.setAttribute('data-timestamp', +new Date());
+    (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>]]></content>
+      <categories>
+        <category>(ETC) Taking a Break</category>
+        <category>【Genshin】Cartoons</category>
+      </categories>
+      <tags>
+        <tag>ETC</tag>
       </tags>
   </entry>
   <entry>

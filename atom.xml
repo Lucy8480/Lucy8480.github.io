@@ -6,7 +6,7 @@
   <link href="https://pihne.github.io/atom.xml" rel="self"/>
   
   <link href="https://pihne.github.io/"/>
-  <updated>2026-12-18T18:42:07.069Z</updated>
+  <updated>2026-12-18T20:22:22.078Z</updated>
   <id>https://pihne.github.io/</id>
   
   <author>
@@ -17,11 +17,11 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title></title>
+    <title>How to Use Disk Partition (Diskpart) Commands</title>
     <link href="https://pihne.github.io/2026/12/19/DevDiary/Windows/How-to-Use-Disk-Partition-(Diskpart)-Commands/"/>
     <id>https://pihne.github.io/2026/12/19/DevDiary/Windows/How-to-Use-Disk-Partition-(Diskpart)-Commands/</id>
-    <published>2026-12-18T20:16:36.297Z</published>
-    <updated>2026-12-18T18:42:07.069Z</updated>
+    <published>2026-12-18T20:17:36.000Z</published>
+    <updated>2026-12-18T20:22:22.078Z</updated>
     
     <content type="html"><![CDATA[<h1 id="How-to-Use-Disk-Partition-Diskpart-Commands"><a href="#How-to-Use-Disk-Partition-Diskpart-Commands" class="headerlink" title="How to Use Disk Partition (Diskpart) Commands"></a>How to Use Disk Partition (Diskpart) Commands</h1><p>To partition disks in Windows OS,<br>you usually use “Computer Management → Storage → Disk Management,”<br>and you can also perform the same tasks using the <code>diskpart.exe</code> command <br></p><pre><code class="language-bash">C:\Windows\system32&gt;diskpartMicrosoft DiskPart version 6.1.7601Copyright (C) 1999-2008 Microsoft Corporation.Computer: MSDN-SPECIALDISKPART&gt; list disk                                                           → Command to check disks  Disk ###     Status         Size     Free     Dyn  Gpt   ----------  -------------  -------  ------------  ---  ---                  → Confirming 2 disks exist  Disk 0      Online         111 GB   1024 KB                               → Confirming system disk exists  Disk 1      Online         300 GB   300 GB                                → Unused diskDISKPART&gt; list partition                                                      → Display partitionsThere is no disk selected to list partitions.                                 → No disk selected error; select a disk and try again.DISKPART&gt; select disk 1                                                       → Select disk 1Disk 1 is now the selected disk.DISKPART&gt; list disk                                                           → Confirm disk 1 is selected  Disk ###     Status         Size     Free     Dyn  Gpt  ----------  -------------  -------  ------------  ---  ---  Disk 0      Online         232 GB   1024 KB* Disk 1      Online         465 GB   1024 KBDISKPART&gt; list partition  Partition ###  Type              Size     Offset                         → Confirming 2 partitions are included  -------------  ----------------  -------  -------  Partition 1    Primary           232 GB  1024 KB                      → Partition 1 is a primary partition  Partition 2    Recovery          875 MB   232 GBDISKPART&gt; list volume  Volume ###  Ltr  Label      Fs    Type       Size     Status       Info  ----------  ---  ----------  ----  ---------  -------  -----------  --------  Volume 0    C            NTFS   Partition  232 GB   Healthy      System  Volume 1    D   backup   NTFS   Partition  270 GB   Healthy  Volume 2    E   New Volume NTFS   Partition  195 GB   Healthy※ &quot;list disk&quot; and &quot;list volume&quot; can be used without running &quot;select ***&quot;,whereas &quot;list partition&quot; can only be used when the target disk is selected.DISKPART&gt; list disk                                                           → Check disks  Disk ###     Status         Size     Free     Dyn  Gpt   ----------  -------------  -------  ------------  ---  ---                 Disk 0      Online         111 GB   1024 KB                        Disk 1      Online         300 GB   300 GB                       DISKPART&gt; select disk 1                                                     → Select disk 1Disk 1 is now the selected disk.DISKPART&gt; cleanDiskPart succeeded in cleaning the disk.DISKPART&gt; create partition primary                                         → Create a primary partition using the full capacity of disk 1DiskPart succeeded in creating the specified partition.DISKPART&gt; create partition primary size=270000                             → Create a 270 GB primary partitionDISKPART&gt; activeDiskPart marked the current partition as active.DISKPART&gt; format fs=ntfs quick                                            → Perform a quick format as NTFS100 percent completedDiskPart successfully formatted the volume.DISKPART&gt; assign letter=D                                                 → Assigned drive D DISKPART&gt; list volume                                                      → Check volumes  Volume ###  Ltr Label        Fs    Type        Size     Status     Info  ----------  --- -----------  ----  ----------  -------  ---------  --------  Volume 0    C                NTFS   Partition  232 GB  Healthy    System  Volume 1    D   backup   NTFS   Partition   270 GB  Healthy* Volume 2    E   New Volume NTFS   Partition    195 GB  Healthy         → Selected volume (&quot;*&quot; appears in front of Volume)DISKPART&gt; delete volume                                                   → Delete volumeDiskPart successfully deleted the volume.DISKPART&gt; list volume                                                     → Confirm volume deletion  Volume ###  Ltr Label        Fs    Type        Size     Status     Info  ----------  --- -----------  ----  ----------  -------  ---------  --------  Volume 0    C                NTFS   Partition  232 GB  Healthy    System  Volume 1    D   backup   NTFS   Partition   270 GB  Healthy※ The volume was deleted, but the partition still remains, so select and delete the partition as well if needed.DISKPART&gt; exit</code></pre><p>Now restart the computer.</p>]]></content>
     
@@ -33,6 +33,12 @@
     
     
     
+    <category term="DevDiary" scheme="https://pihne.github.io/categories/DevDiary/"/>
+    
+    <category term="Windows" scheme="https://pihne.github.io/categories/DevDiary/Windows/"/>
+    
+    
+    <category term="Windows" scheme="https://pihne.github.io/tags/Windows/"/>
     
   </entry>
   
